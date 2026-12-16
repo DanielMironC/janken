@@ -47,6 +47,8 @@ export const es = {
     moveSent: 'Ya jugaste',
     moveSentLong: 'Jugada enviada. Esperando al rival…',
     opponentMoved: 'Tu rival ya jugó',
+    choosing: 'Eligiendo',
+    ready: 'Listo',
     youWin: '¡Ganaste la ronda!',
     youLose: 'Perdiste la ronda',
     tie: 'Empate. Se repite la ronda.',
