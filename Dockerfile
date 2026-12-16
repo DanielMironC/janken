@@ -6,6 +6,8 @@ COPY server/package.json server/
 COPY client/package.json client/
 RUN npm ci
 COPY shared shared
+COPY server/src server/src
+COPY server/tsconfig.json server/
 COPY client client
 RUN npm run build -w client
 
