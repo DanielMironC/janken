@@ -2,3 +2,11 @@ node_modules
 dist
 .env
 *.log
+
+# Claude y agentes
+.claude/
+.agents/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+skills-lock.json

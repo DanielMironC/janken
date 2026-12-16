@@ -21,7 +21,7 @@ function Layout() {
   return (
     <div className="app">
       <div className="topbar">
-        <span className="brand">✊ ✋ ✌️</span>
+        <span className="brand">JANKEN ARCADE</span>
         <ConnectionBadge />
       </div>
       <Outlet />

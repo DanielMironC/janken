@@ -1,6 +1,6 @@
-import type { Player, RoomState } from '../../../shared/types';
+import type { RoomState } from '../../../shared/types';
 import { es } from '../lib/i18n/es';
-import { PlayerCard } from './PlayerCard';
+import { PlayerBadge } from './PlayerBadge';
 
 interface Props {
   room: RoomState;
@@ -9,33 +9,31 @@ interface Props {
 }
 
 export function Scoreboard({ room, meId, moved }: Props) {
-  const wins = Math.ceil(room.config.rounds / 2);
-  const slot = (p: Player | undefined) => {
-    if (!p) return <div className="card card-md card-empty">{es.room.waiting}</div>;
-    const caption = !p.connected
-      ? es.room.disconnected
-      : room.phase === 'playing' && moved.includes(p.id)
-        ? p.id === meId ? es.room.moveSent : es.room.opponentMoved
-        : p.id === meId ? es.room.you : undefined;
-    return (
-      <div className="score-slot">
-        <PlayerCard name={p.name} color={p.color} caption={caption} dim={!p.connected} />
-        <span className="score-num" aria-label={`${room.score[p.id] ?? 0} rondas ganadas`}>
-          {room.score[p.id] ?? 0}
-        </span>
-      </div>
-    );
-  };
+  const winsTarget = Math.ceil(room.config.rounds / 2);
   const me = room.players.find((p) => p.id === meId);
   const other = room.players.find((p) => p.id !== meId);
   return (
     <section className="scoreboard" aria-label="Marcador">
-      {slot(me)}
+      <PlayerBadge
+        player={me}
+        isMe
+        phase={room.phase}
+        hasMoved={!!me && moved.includes(me.id)}
+        wins={me ? room.score[me.id] ?? 0 : 0}
+        winsTarget={winsTarget}
+      />
       <div className="score-mid">
         {room.roundNumber > 0 && <strong>{es.room.round(room.roundNumber)}</strong>}
-        <small className="muted">{es.room.goal(wins)}</small>
+        <small className="muted">{es.room.goal(winsTarget)}</small>
       </div>
-      {slot(other)}
+      <PlayerBadge
+        player={other}
+        isMe={false}
+        phase={room.phase}
+        hasMoved={!!other && moved.includes(other.id)}
+        wins={other ? room.score[other.id] ?? 0 : 0}
+        winsTarget={winsTarget}
+      />
     </section>
   );
 }
